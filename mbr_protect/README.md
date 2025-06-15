@@ -1,0 +1,2 @@
+- Download ReactOS Build Enviroment
+- Run mingw32-make

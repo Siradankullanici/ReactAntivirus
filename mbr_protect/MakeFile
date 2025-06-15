@@ -1,0 +1,27 @@
+CC = i686-w64-mingw32-gcc
+CFLAGS = -c -D__REACTOS__ -I"C:/RosBE/i386/i686-w64-mingw32/include/ddk" -Wall -Wextra -O2
+
+LDFLAGS = -shared -nostdlib \
+	-Wl,--disable-runtime-pseudo-reloc \
+	-Wl,--kill-at \
+	-Wl,-e,_DriverEntry@8 \
+	-Wl,--enable-stdcall-fixup \
+	-LC:/RosBE/i386/lib
+
+LIBS = -lhal -lntoskrnl
+
+TARGET = mbr_protect.sys
+OBJ    = mbr_protect.o
+SRC    = src/mbr_protect.c
+
+all: $(TARGET)
+
+$(TARGET): $(OBJ)
+	$(CC) $(LDFLAGS) -o $@ $^ $(LIBS)
+
+$(OBJ): $(SRC)
+	$(CC) $(CFLAGS) -o $@ $<
+
+clean:
+	if exist $(OBJ) del $(OBJ)
+	if exist $(TARGET) del $(TARGET)
